@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Clip editor · Agent Relay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="edit.css">
+  <script type="module" src="edit.js"></script>
+</head>
+<body>
+  <header><a href="index.html">&larr; Agent Relay</a><span>Yan Gang <span lang="zh-CN">严钢</span></span></header>
+  <main>
+    <h1>Clip editor</h1>
+    <p class="intro">Find a moment in your footage. Review the cut, adjust its timing and export it here.</p>
+    <div class="desk">
+      <section aria-labelledby="source-heading">
+        <div class="section-title"><h2 id="source-heading">Source footage</h2><span id="length"></span></div>
+        <video id="source" controls playsinline preload="auto" poster="media/revised.jpg" aria-label="Source video"></video>
+        <p id="source-note" role="status">Opening the coffee footage…</p>
+        <div class="actions">
+          <label class="file-btn">Choose a video<input id="file" type="file" accept="video/*,.mp4,.mov,.webm"></label>
+          <button class="text-btn" id="coffee" type="button" hidden>Use coffee footage</button>
+          <button class="text-btn" id="example" type="button" disabled>Try the recorded cut</button>
+        </div>
+        <p class="hint">MP4 or WebM recommended. Up to two minutes. The coffee example works without a key.</p>
+        <details id="frames-wrap" hidden><summary>Frames shared with the model</summary><img id="frames" alt="Nine sampled video frames with source times" width="864" height="504"></details>
+      </section>
+      <section aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Editing brief</h2>
+        <label for="brief">Which moment do you want?</label>
+        <textarea id="brief" rows="3" maxlength="1600" placeholder="Describe the action and how long the shot should last."></textarea>
+        <details id="settings"><summary>Model connection</summary>
+          <p class="hint">Use a vision model with a Chat Completions endpoint that accepts browser requests. A temporary key stays in this tab.</p>
+          <label for="base">Base URL</label>
+          <input id="base" type="url" autocomplete="off" spellcheck="false" placeholder="https://your-provider.example/v1">
+          <label for="model">Vision model name</label>
+          <input id="model" type="text" autocomplete="off" spellcheck="false" placeholder="Model ID from your provider">
+          <label for="key">Your API key</label>
+          <input id="key" type="password" autocomplete="off" spellcheck="false">
+        </details>
+        <p class="hint" id="destination">Choose your provider to send it nine timestamped frames and your brief.</p>
+        <button id="suggest" type="button" disabled>Suggest a cut</button>
+        <p id="model-note" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="review" aria-labelledby="review-heading">
+      <div>
+        <h2 id="review-heading">Review the cut</h2>
+        <p id="reason">Use the recorded coffee cut, request a model suggestion, or enter your own times in seconds.</p>
+        <p id="range-note" class="hint" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="times">
+          <label>Start (s)<input id="start" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label>End (s)<input id="end" type="number" min="0" step="0.01" inputmode="decimal" placeholder="6.00"></label>
+        </div>
+        <label class="sound"><input type="checkbox" id="mute"> Mute the exported clip</label>
+        <div class="actions"><button id="preview" type="button" class="secondary" disabled>Preview range</button><button id="export" type="button" disabled>Approve &amp; export</button></div>
+        <p id="export-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="result" hidden aria-labelledby="result-heading">
+      <h2 id="result-heading">Your export</h2>
+      <video id="output" controls playsinline aria-label="Exported clip"></video>
+      <a id="download" download>Download clip</a>
+    </section>
+  </main>
+</body>
+</html>
