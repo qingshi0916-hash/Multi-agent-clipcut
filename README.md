@@ -6,7 +6,11 @@ I built an approval step into a video editor so a person can inspect the source 
 
 Open the clip editor from the project home page. With the included coffee footage, choose **Try the recorded cut**, then **Approve & export**. The range from the original editing session is 7.04–13.04 seconds. The browser renders a new file from that source. You can change either time and export again.
 
+Under **Run trace**, open **Original coffee run** to see the four roles from the archived session. Click the still at 10.24 seconds to check the midpoint against the source. **This session** lists the preview, manual changes, approval and export that happen in your tab. The [41-second walkthrough](media/trace-walkthrough.mp4) shows the complete path with English and Chinese captions.
+
 For a fresh model suggestion, choose a video of up to two minutes and describe the moment you want. Under **Model connection**, enter your provider's HTTPS API base URL (including its API version path), vision model ID and a temporary key. Click **Suggest a cut**, review the start and end times, then approve the export. The provider must accept browser requests from this site and support the Chat Completions API with JPEG image inputs. You can also set the times yourself.
+
+The live trace shows the brief, frame sampling, the request, the returned decision and any referenced frame numbers. Click a frame number to seek the source. The model can also explain why it could not propose a cut. Editing the brief clears the previous selection.
 
 Your browser sends the editing brief and nine timestamped frames directly to the selected provider. The original file stays on your device. The page keeps the key in memory for the tab and uses no analytics or external scripts. The model can miss actions between frames and cannot hear the soundtrack. The export keeps the source audio unless you select **Mute**. Use a current desktop Chrome or Edge for the best codec support. The editor tries MP4 first and WebM when the browser needs another codec.
 

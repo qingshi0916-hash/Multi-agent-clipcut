@@ -38,8 +38,10 @@ export async function contactSheet(sourceURL) {
     const w = reader.videoWidth * scale, h = reader.videoHeight * scale;
     // Sampling just inside the last frame avoids the blank end state some decoders return.
     const last = Math.max(0, reader.duration - Math.min(.05, reader.duration / 4));
+    const times = [];
     for (let i = 0; i < 9; i++) {
       const at = last * i / 8;
+      times.push(Number(at.toFixed(2)));
       if (Math.abs(reader.currentTime - at) > .0001) {
         const seeked = waitForMedia(reader, "seeked");
         reader.currentTime = at;
@@ -48,9 +50,9 @@ export async function contactSheet(sourceURL) {
       const x = i % 3 * width, y = Math.floor(i / 3) * height;
       ctx.drawImage(reader, x + (width - w) / 2, y + (height - caption - h) / 2, w, h);
       ctx.fillStyle = "#ffffff";
-      ctx.fillText(`${at.toFixed(2)} s`, x + 8, y + height - 5);
+      ctx.fillText(`#${i + 1}   ${at.toFixed(2)} s`, x + 8, y + height - 5);
     }
-    return canvas.toDataURL("image/jpeg", .8);
+    return { image: canvas.toDataURL("image/jpeg", .8), times };
   } finally {
     reader.removeAttribute("src");
     reader.load();

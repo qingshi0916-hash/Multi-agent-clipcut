@@ -41,6 +41,32 @@ input[type=number] { font-family: ui-monospace, Consolas, monospace; }
 #download { display: inline-block; margin-top: .85rem; }
 [data-error=true] { color: #922e26; }
 :focus-visible, .file-btn:focus-within { outline: 3px solid #ae5826; outline-offset: 3px; }
+#run-trace { border-top: 1px solid var(--rule); padding: 1.35rem 0; scroll-margin-top: 1rem; }
+.intro a { display: inline-block; font-size: .95rem; margin-left: .35rem; }
+.trace-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; }
+#trace-mode, .timecode { color: var(--green); font: 600 .85rem/1.4 Consolas, monospace; }
+#trace-intro, #archive > p { color: var(--muted); max-width: 76ch; }
+#archive { margin: 1rem 0; padding: .7rem 0; border-block: 1px solid var(--rule); }
+.filmstrip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin: .8rem 0; }
+.filmstrip .evidence-still { text-align: left; background: transparent; border: 0; color: var(--ink); padding: 0; min-width: 0; font-weight: 500; line-height: 1.35; }
+.evidence-still img { margin: 0 0 .35rem; width: 100%; aspect-ratio: 16/9; }
+.evidence-still span { display: block; }
+.evidence-still .timecode { text-decoration: underline; text-underline-offset: .16em; }
+.archive-roles { padding-left: 1.45rem; max-width: 86ch; margin: .8rem 0 .2rem; }
+.archive-roles li { margin: .32rem 0; }
+#session-trace h3 { font-size: 1rem; margin: 1rem 0 .35rem; }
+.trace-list { list-style: none; padding: 0; margin: 0; }
+.trace-list > li { display: grid; grid-template-columns: 5.3rem 1fr; gap: .65rem; border-top: 1px solid var(--rule); padding: .53rem 0; }
+.trace-list .timecode { padding-top: .15rem; }
+.trace-list p { margin: .1rem 0 0; color: var(--muted); }
+.trace-list .issue strong { color: #922e26; }
+.frame-note { display: flex; align-items: baseline; gap: .5rem; margin-top: .35rem; flex-wrap: wrap; }
+.frame-link { padding: .15rem .4rem; background: transparent; color: var(--green); font: 600 .84rem/1.4 Consolas, monospace; }
+@media (max-width: 530px) {
+  .filmstrip { gap: .45rem; }
+  .filmstrip .evidence-still { font-size: .78rem; }
+  .trace-list > li { grid-template-columns: 3.9rem 1fr; }
+}
 @media (max-width: 720px) {
   .desk, .review { grid-template-columns: 1fr; gap: 1.45rem; }
   .desk > section + section { border-top: 1px solid var(--rule); padding-top: 1.15rem; }

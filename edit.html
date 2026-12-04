@@ -14,16 +14,16 @@
   <header><a href="index.html">&larr; Agent Relay</a><span>Yan Gang <span lang="zh-CN">严钢</span></span></header>
   <main>
     <h1>Clip editor</h1>
-    <p class="intro">Find a moment in your footage. Review the cut, adjust its timing and export it here.</p>
+    <p class="intro">Start with the coffee example or choose your footage. Review the frames before you export. <a href="#run-trace">View run trace ↓</a></p>
     <div class="desk">
       <section aria-labelledby="source-heading">
         <div class="section-title"><h2 id="source-heading">Source footage</h2><span id="length"></span></div>
         <video id="source" controls playsinline preload="auto" poster="media/revised.jpg" aria-label="Source video"></video>
         <p id="source-note" role="status">Opening the coffee footage…</p>
         <div class="actions">
+          <button id="example" type="button" disabled>Try the recorded cut</button>
           <label class="file-btn">Choose a video<input id="file" type="file" accept="video/*,.mp4,.mov,.webm"></label>
           <button class="text-btn" id="coffee" type="button" hidden>Use coffee footage</button>
-          <button class="text-btn" id="example" type="button" disabled>Try the recorded cut</button>
         </div>
         <p class="hint">MP4 or WebM recommended. Up to two minutes. The coffee example works without a key.</p>
         <details id="frames-wrap" hidden><summary>Frames shared with the model</summary><img id="frames" alt="Nine sampled video frames with source times" width="864" height="504"></details>
@@ -51,6 +51,7 @@
         <h2 id="review-heading">Review the cut</h2>
         <p id="reason">Use the recorded coffee cut, request a model suggestion, or enter your own times in seconds.</p>
         <p id="range-note" class="hint" aria-live="polite"></p>
+        <a href="#run-trace">Inspect the run trace ↓</a>
       </div>
       <div>
         <div class="times">
@@ -60,7 +61,24 @@
         <label class="sound"><input type="checkbox" id="mute"> Mute the exported clip</label>
         <div class="actions"><button id="preview" type="button" class="secondary" disabled>Preview range</button><button id="export" type="button" disabled>Approve &amp; export</button></div>
         <p id="export-note" role="status" aria-live="polite"></p>
+        <a id="watch-result" href="#result" hidden>Play the exported clip ↓</a>
       </div>
+    </section>
+    <section id="run-trace" aria-labelledby="trace-heading">
+      <div class="trace-heading"><h2 id="trace-heading">Run trace</h2><span id="trace-mode"></span></div>
+      <p id="trace-intro">Choose a cut to see the evidence and the decisions behind it.</p>
+      <details id="archive" hidden>
+        <summary>Original coffee run · 4 model calls</summary>
+        <p>From the local editing session on 30 November 2026. Select a still to inspect that moment in the source player.</p>
+        <div class="filmstrip" id="archive-stills"></div>
+        <ol class="archive-roles">
+          <li><strong>Source analyst</strong> inspected timestamped source frames for the pour and the ending.</li>
+          <li><strong>Editor</strong> proposed the six-second interval from 7.04 to 13.04 seconds.</li>
+          <li><strong>Pre-export reviewer</strong> compared candidate frames. Its midpoint description was off. The source at 10.24 s still shows water flowing.</li>
+          <li><strong>Post-export reviewer</strong> inspected the rendered clip after approval. A separate frame check found foam and no spout throughout the final 30 frames.</li>
+        </ol>
+      </details>
+      <div id="session-trace" hidden><h3>This session</h3><ol class="trace-list" id="trace-log" aria-label="Run events"></ol></div>
     </section>
     <section id="result" hidden aria-labelledby="result-heading">
       <h2 id="result-heading">Your export</h2>
